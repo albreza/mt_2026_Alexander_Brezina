@@ -5,12 +5,40 @@ import 'models/weather.dart';
 import 'models/settings.dart';
 import 'services/settings_store.dart';
 import 'repositories/city_repository.dart';
+import 'repositories/weather_cache.dart';
 import 'services/weather_api.dart';
 
 /// Spoločný zdroj stavu obrazoviek. Repozitár a API dostáva cez konštruktor, aby sa dali pri testovaní nahradiť.
 class WeatherController extends ChangeNotifier {
   WeatherController({required this.repository, required this.api,
-    required this.settingsStore, required this.settings});
+    required this.settingsStore, required this.settings, required this.cache,
+    required this.onlineChanges});
+  final WeatherCache cache;
+  final Stream<bool> onlineChanges;
+  StreamSubscription<bool>? _online;
+  bool _noNetwork = false;
+  bool get noNetwork => _noNetwork;
+
+  // Počká na prebiehajúcu aktualizáciu a obnoví počasie po návrate pripojenia.
+  Future<void> _restoreNetwork() async {
+    await _activeRefresh;
+    if (!_disposed && !_noNetwork) await refresh();
+  }
+
+  // Odoberá zmeny sieťového pripojenia; pri návrate siete sa pokúsi obnoviť údaje.
+  void _watchNetwork() {
+    _online ??= onlineChanges.distinct().listen((online) {
+      final wasDisconnected = _noNetwork;
+      _noNetwork = !online;
+      _notify();
+      if (online && (wasDisconnected || errors.isNotEmpty)) {
+        unawaited(_restoreNetwork());
+      }
+    }, onError: (Object error) {
+      // O dostupnosti servera rozhoduje výsledok HTTP požiadavky, nie iba typ pripojenia.
+    });
+  }
+
   final SettingsStore settingsStore;
   Settings settings;
   Timer? _timer;
@@ -70,7 +98,12 @@ class WeatherController extends ChangeNotifier {
   bool contains(int id) => cities.any((city) => city.id == id);
   // Kontrola, či používateľ už má rovnaké mesto uložené.
   bool hasCity(City city) => cities.any((c) => c.samePlace(city));
-  bool get offline => errors.isNotEmpty;
+  bool get offline => _noNetwork || errors.isNotEmpty;
+  // Nájde najstarší čas uložených údajov z miest, ktorých sa týka problém s pripojením alebo obnovou.
+  DateTime? get oldestCached {
+    final dates = weather.entries.where((e) => _noNetwork || errors.containsKey(e.key)).map((e) => e.value.fetchedAt).toList()..sort();
+    return dates.isEmpty ? null : dates.first;
+  }
 
   // Úvodné načítanie miest a následné spustenie obnovy počasia.
   Future<void> start() async {
@@ -79,6 +112,14 @@ class WeatherController extends ChangeNotifier {
     _notify();
     try {
       cities = await repository.getAll();
+      try {
+        // Najskôr načítame lokálnu cache, aby sa údaje zobrazili aj bez internetu.
+        final local = await cache.loadAll();
+        weather..clear()..addEntries(local.entries.where((entry) => contains(entry.key)));
+      } catch (_) {
+        storageError = 'Nepodarilo sa načítať uložené počasie.';
+      }
+      _watchNetwork();
     } catch (_) {
       startupError = 'Nepodarilo sa načítať mestá.';
     } finally {
@@ -120,6 +161,13 @@ class WeatherController extends ChangeNotifier {
       final result = CachedWeather(fresh, DateTime.now());
       weather[id] = result;
       errors.remove(id);
+      _notify();
+      // Úspešne stiahnuté údaje ponecháme v pamäti aj pri chybe zápisu na disk.
+      try {
+        await cache.save(id, result);
+      } catch (_) {
+        if (contains(id)) storageError = 'Počasie sa nepodarilo uložiť do cache.';
+      }
     } catch (e) {
       if (_disposed || !contains(id)) return;
       errors[id] = e is ApiException ? e.message : 'Počasie sa nepodarilo obnoviť.';
@@ -200,6 +248,7 @@ class WeatherController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _timer?.cancel();
+    unawaited(_online?.cancel());
     api.close();
     super.dispose();
   }

@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'repositories/weather_cache.dart';
 import 'pages/cities_page.dart';
 import 'database/app_database.dart';
 import 'repositories/sqlite_city_repository.dart';
@@ -19,7 +21,9 @@ Future<void> main() async {
     final db = await openAppDatabase();
     // Závislosti vytvárame na jednom mieste a odovzdávame cez konštruktor.
     runApp(WeatherApp(controller: WeatherController(repository: SqliteCityRepository(db), api: WeatherApi(),
-      settingsStore: store, settings: settings)));
+      settingsStore: store, settings: settings, cache: SqliteWeatherCache(db),
+      onlineChanges: Connectivity().onConnectivityChanged.map((results) =>
+        results.any((r) => r != ConnectivityResult.none)))));
   } catch (e) {
     debugPrint('Startup error: $e');
     runApp(MaterialApp(home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24),

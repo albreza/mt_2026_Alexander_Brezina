@@ -16,7 +16,7 @@ class DetailPage extends StatelessWidget {
       // Predpoveď vyhľadáme podľa ID mesta, nie podľa jeho pozície v zozname.
       final data = controller.weather[city.id];
       final w = data?.weather;
-      final error = controller.errors[city.id];
+      final error = controller.errors[city.id] ?? (controller.noNetwork ? 'Offline – bez pripojenia' : null);
       final f = controller.settings.fahrenheit;
       return Scaffold(appBar: AppBar(title: Text(city.name), actions: [
         IconButton(tooltip: 'Obnoviť', onPressed: controller.refreshing ? null : controller.refresh, icon: const Icon(Icons.refresh)),
