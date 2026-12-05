@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'pages/cities_page.dart';
-import 'repositories/city_repository.dart';
+import 'database/app_database.dart';
+import 'repositories/sqlite_city_repository.dart';
 import 'services/weather_api.dart';
 import 'services/settings_store.dart';
 import 'weather_controller.dart';
@@ -10,12 +11,23 @@ import 'weather_controller.dart';
 Future<void> main() async {
   // Inicializácia Flutteru pred použitím natívnych pluginov.
   WidgetsFlutterBinding.ensureInitialized();
-  final store = SettingsStore();
-  // Nastavenia načítame ešte pred zobrazením prvej obrazovky.
-  final settings = await store.load();
-  // Závislosti vytvárame na jednom mieste a odovzdávame cez konštruktor.
-  runApp(WeatherApp(controller: WeatherController(repository: InMemoryCityRepository(), api: WeatherApi(),
-    settingsStore: store, settings: settings)));
+  try {
+    final store = SettingsStore();
+    // Nastavenia načítame ešte pred zobrazením prvej obrazovky.
+    final settings = await store.load();
+    // Databázu otvoríme raz a jej inštanciu odovzdáme repozitárom.
+    final db = await openAppDatabase();
+    // Závislosti vytvárame na jednom mieste a odovzdávame cez konštruktor.
+    runApp(WeatherApp(controller: WeatherController(repository: SqliteCityRepository(db), api: WeatherApi(),
+      settingsStore: store, settings: settings)));
+  } catch (e) {
+    debugPrint('Startup error: $e');
+    runApp(MaterialApp(home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        const Text('Aplikáciu sa nepodarilo inicializovať.'),
+        TextButton(onPressed: () => unawaited(main()), child: const Text('Skúsiť znova')),
+      ]))))));
+  }
 }
 
 // Koreňový widget určuje základný vzhľad a domovskú obrazovku aplikácie.
