@@ -14,7 +14,8 @@ import 'services/weather_api.dart';
 class WeatherController extends ChangeNotifier {
   WeatherController({required this.repository, required this.api,
     required this.settingsStore, required this.settings, required this.cache,
-    required this.onlineChanges, required this.history});
+    required this.onlineChanges, required this.history, this.checkOnline});
+  final Future<bool> Function()? checkOnline;
   final TemperatureHistory history;
   final WeatherCache cache;
   final Stream<bool> onlineChanges;
@@ -22,10 +23,41 @@ class WeatherController extends ChangeNotifier {
   bool _noNetwork = false;
   bool get noNetwork => _noNetwork;
 
+  bool _pendingReconnect = false;
+
+  // Po návrate aplikácie do popredia overí sieť a podľa potreby obnoví počasie.
+  Future<void> resume() async {
+    if (_disposed || initializing) return;
+    final check = checkOnline;
+    if (check == null) return;
+    try {
+      final wasDisconnected = _noNetwork;
+      final online = await check();
+      if (_disposed) return;
+      _noNetwork = !online;
+      _notify();
+      if (online && (wasDisconnected || errors.isNotEmpty)) await _restoreNetwork();
+    } catch (_) {
+      // Zlyhanie kontroly pripojenia samo osebe neznamená, že internet nefunguje.
+    }
+  }
+
+  // Ukončí úpravu miest a spustí prípadnú odloženú obnovu po návrate siete.
+  void _editFinished() {
+    editing = false;
+    _notify();
+    if (_pendingReconnect && !_noNetwork) {
+      _pendingReconnect = false;
+      unawaited(_restoreNetwork());
+    }
+  }
+
   // Počká na prebiehajúcu aktualizáciu a obnoví počasie po návrate pripojenia.
   Future<void> _restoreNetwork() async {
     await _activeRefresh;
-    if (!_disposed && !_noNetwork) await refresh();
+    if (_disposed || _noNetwork) return;
+    if (editing) { _pendingReconnect = true; return; }
+    await refresh();
   }
 
   // Odoberá zmeny sieťového pripojenia; pri návrate siete sa pokúsi obnoviť údaje.
@@ -141,12 +173,16 @@ class WeatherController extends ChangeNotifier {
   // Aktualizuje zoznam miest a na konci obnoví stav načítavania aj pri chybe.
   Future<void> _performRefresh() async {
     refreshing = true;
+    storageError = null;
     _timer?.cancel();
     _nextRefresh = null;
-    storageError = null;
     _notify();
     try {
-      await Future.wait(cities.toList().map(_refreshCity));
+      // Pri dlhom zozname miest obmedzíme počet súbežných HTTP požiadaviek.
+      final snapshot = cities.toList();
+      for (var start = 0; start < snapshot.length && !_disposed; start += 6) {
+        await Future.wait(snapshot.skip(start).take(6).map(_refreshCity));
+      }
     } finally {
       refreshing = false;
       _schedule();
@@ -157,6 +193,7 @@ class WeatherController extends ChangeNotifier {
   // Stiahne počasie jedného mesta; pri zlyhaní ponechá predchádzajúce údaje a uloží chybový stav.
   Future<void> _refreshCity(City city) async {
     final id = city.id!;
+    if (_disposed || !contains(id)) return;
     try {
       final fresh = await api.currentWeather(city);
       if (_disposed || !contains(id)) return;
@@ -195,11 +232,11 @@ class WeatherController extends ChangeNotifier {
     try {
       final saved = await repository.add(city);
       cities = [...cities, saved];
+      storageError = null;
     } catch (_) {
       return 'Mesto sa nepodarilo uložiť.';
     } finally {
-      editing = false;
-      _notify();
+      _editFinished();
     }
     // Práve prebiehajúca obnova nemusí zahŕňať nové mesto, preto po jej skončení spustíme ďalšiu.
     await _activeRefresh;
@@ -225,8 +262,7 @@ class WeatherController extends ChangeNotifier {
       if (previousError != null) errors[city.id!] = previousError;
       storageError = 'Mesto sa nepodarilo odstrániť.';
     } finally {
-      editing = false;
-      _notify();
+      _editFinished();
     }
   }
 
@@ -249,8 +285,7 @@ class WeatherController extends ChangeNotifier {
       cities = before;
       storageError = 'Poradie sa nepodarilo uložiť.';
     } finally {
-      editing = false;
-      _notify();
+      _editFinished();
     }
   }
 

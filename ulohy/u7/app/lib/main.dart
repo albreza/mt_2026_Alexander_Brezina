@@ -10,6 +10,17 @@ import 'services/weather_api.dart';
 import 'services/settings_store.dart';
 import 'weather_controller.dart';
 
+// Kontrola, či zariadenie hlási aspoň jeden typ sieťového pripojenia.
+bool _hasConnection(List<ConnectivityResult> results) =>
+    results.any((r) => r != ConnectivityResult.none);
+
+// Stream poskytne úvodný stav a následne udalosti o zmenách pripojenia.
+Stream<bool> _connectionChanges(Connectivity connectivity) async* {
+  try { yield _hasConnection(await connectivity.checkConnectivity()); }
+  catch (_) { /* Pokračujeme v sledovaní zmien, aj keď prvá kontrola zlyhá. */ }
+  yield* connectivity.onConnectivityChanged.map(_hasConnection);
+}
+
 // Vstupný bod: pripraví služby a načíta potrebné lokálne údaje pred spustením rozhrania.
 Future<void> main() async {
   // Inicializácia Flutteru pred použitím natívnych pluginov.
@@ -20,11 +31,12 @@ Future<void> main() async {
     final settings = await store.load();
     // Databázu otvoríme raz a jej inštanciu odovzdáme repozitárom.
     final db = await openAppDatabase();
+    final connectivity = Connectivity();
     // Závislosti vytvárame na jednom mieste a odovzdávame cez konštruktor.
     runApp(WeatherApp(controller: WeatherController(repository: SqliteCityRepository(db), api: WeatherApi(),
       settingsStore: store, settings: settings, cache: SqliteWeatherCache(db), history: SqliteTemperatureHistory(db),
-      onlineChanges: Connectivity().onConnectivityChanged.map((results) =>
-        results.any((r) => r != ConnectivityResult.none)))));
+      onlineChanges: _connectionChanges(connectivity),
+      checkOnline: () async => _hasConnection(await connectivity.checkConnectivity()))));
   } catch (e) {
     debugPrint('Startup error: $e');
     runApp(MaterialApp(home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24),
@@ -43,13 +55,26 @@ class WeatherApp extends StatefulWidget {
   State<WeatherApp> createState() => _WeatherAppState();
 }
 
-class _WeatherAppState extends State<WeatherApp> {
+class _WeatherAppState extends State<WeatherApp> with WidgetsBindingObserver {
   @override
   // Pri vytvorení widgetu spustíme načítanie údajov iba raz.
-  void initState() { super.initState(); unawaited(widget.controller.start()); }
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(widget.controller.start());
+  }
+  @override
+  // Pri návrate aplikácie do popredia znovu skontrolujeme pripojenie.
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(widget.controller.resume());
+  }
   @override
   // Pri zániku widgetu uvoľníme zdroje, ktoré používa.
-  void dispose() { widget.controller.dispose(); super.dispose(); }
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    widget.controller.dispose();
+    super.dispose();
+  }
   @override
   // Pri zmene stavu controllera sa aktualizuje aj téma aplikácie.
   Widget build(BuildContext context) => ListenableBuilder(listenable: widget.controller,

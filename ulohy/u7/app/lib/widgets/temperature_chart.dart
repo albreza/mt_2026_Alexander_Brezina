@@ -40,8 +40,8 @@ class _ChartPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (samples.isEmpty || size.width < 100) return;
     final values = samples.map((s) => convert(s.celsius)).toList();
-    var low = values.reduce((a, b) => math.min(a, b));
-    var high = values.reduce((a, b) => math.max(a, b));
+    var low = values.reduce((a, b) => a < b ? a : b);
+    var high = values.reduce((a, b) => a > b ? a : b);
     // Pri malom rozdiele teplôt rozšírime rozsah osi Y, aby sa hodnoty dali rozlíšiť.
     if (high - low < 2) { final mid = (high + low) / 2; low = mid - 1; high = mid + 1; }
     // Vymedzí plochu grafu a nechá okraje na popisy osí.
