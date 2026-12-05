@@ -6,13 +6,16 @@ import 'models/settings.dart';
 import 'services/settings_store.dart';
 import 'repositories/city_repository.dart';
 import 'repositories/weather_cache.dart';
+import 'repositories/temperature_history.dart';
+import 'models/temperature_sample.dart';
 import 'services/weather_api.dart';
 
 /// Spoločný zdroj stavu obrazoviek. Repozitár a API dostáva cez konštruktor, aby sa dali pri testovaní nahradiť.
 class WeatherController extends ChangeNotifier {
   WeatherController({required this.repository, required this.api,
     required this.settingsStore, required this.settings, required this.cache,
-    required this.onlineChanges});
+    required this.onlineChanges, required this.history});
+  final TemperatureHistory history;
   final WeatherCache cache;
   final Stream<bool> onlineChanges;
   StreamSubscription<bool>? _online;
@@ -167,6 +170,14 @@ class WeatherController extends ChangeNotifier {
         await cache.save(id, result);
       } catch (_) {
         if (contains(id)) storageError = 'Počasie sa nepodarilo uložiť do cache.';
+      }
+      if (!_disposed && contains(id)) {
+        try {
+          // Každé úspešné stiahnutie vytvorí lokálny historický záznam aktuálnej teploty.
+          await history.record(id, TemperatureSample(result.fetchedAt, fresh.temperature));
+        } catch (_) {
+          if (contains(id)) storageError = 'Záznam teploty sa nepodarilo uložiť.';
+        }
       }
     } catch (e) {
       if (_disposed || !contains(id)) return;

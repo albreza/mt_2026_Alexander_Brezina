@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/city.dart';
 import '../utils/weather_helpers.dart';
 import '../weather_controller.dart';
+import 'history_page.dart';
 
 // Prezentačná vrstva: detail aktuálneho počasia a predpovedí pre vybrané mesto.
 class DetailPage extends StatelessWidget {
@@ -23,6 +24,10 @@ class DetailPage extends StatelessWidget {
       ]), body: SafeArea(child: RefreshIndicator(onRefresh: controller.refresh,
         child: ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.all(16), children: [
           if (controller.refreshing) const LinearProgressIndicator(),
+          Padding(padding: const EdgeInsets.only(bottom: 12), child: OutlinedButton.icon(
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) =>
+              HistoryPage(city: city, history: controller.history, fahrenheit: f))),
+            icon: const Icon(Icons.show_chart), label: const Text('História teplôt'))),
           if (error != null) Card(child: Padding(padding: const EdgeInsets.all(12), child: Text(
             w == null ? error : 'Posledné známe údaje: ${stamp(data!.fetchedAt)} • $error'))),
           // Bez dostupných údajov zobrazíme chybový stav s možnosťou opakovať obnovu.
