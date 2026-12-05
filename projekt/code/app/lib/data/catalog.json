@@ -1,0 +1,1542 @@
+[
+  {
+    "id": "banan",
+    "name": "Banán",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "avokado",
+    "name": "Avokádo",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "kivi",
+    "name": "Kivi",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "hruska",
+    "name": "Hruška",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "broskyna",
+    "name": "Broskyňa",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "nektarinka",
+    "name": "Nektárinka",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "marhula",
+    "name": "Marhuľa",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "slivka",
+    "name": "Slivka",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "kaki",
+    "name": "Kaki",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "figa",
+    "name": "Figa",
+    "category": "Ovocie",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "jablko",
+    "name": "Jablko",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "hrozno",
+    "name": "Hrozno",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "jahody",
+    "name": "Jahody",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "maliny",
+    "name": "Maliny",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "cucoriedky",
+    "name": "Čučoriedky",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "cernice",
+    "name": "Černice",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "ceresne",
+    "name": "Čerešne",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "visne",
+    "name": "Višne",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "granatove_jablko",
+    "name": "Granátové jablko",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "pomaranc",
+    "name": "Pomaranč",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "mandarinka",
+    "name": "Mandarínka",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "citron",
+    "name": "Citrón",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "limetka",
+    "name": "Limetka",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "grapefruit",
+    "name": "Grapefruit",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "ananas",
+    "name": "Ananás",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "melon_vodovy",
+    "name": "Melón vodový",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "melon_cukrovy",
+    "name": "Melón cukrový",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "kokos",
+    "name": "Kokos",
+    "category": "Ovocie",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "datle_susene",
+    "name": "Datle sušené",
+    "category": "Ovocie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "hrozienka",
+    "name": "Hrozienka",
+    "category": "Ovocie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "paradajka",
+    "name": "Paradajka",
+    "category": "Zelenina",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "cherry_paradajky",
+    "name": "Cherry paradajky",
+    "category": "Zelenina",
+    "tracking": "zrelost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "uhorka_salatova",
+    "name": "Uhorka šalátová",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "paprika",
+    "name": "Paprika",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "mrkva",
+    "name": "Mrkva",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "por",
+    "name": "Pór",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "ladovy_salat",
+    "name": "Ľadový šalát",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "rimsky_salat",
+    "name": "Rímsky šalát",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "spenat_cerstvy",
+    "name": "Špenát čerstvý",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "rukola",
+    "name": "Rukola",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "brokolica",
+    "name": "Brokolica",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "karfiol",
+    "name": "Karfiol",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "cuketa",
+    "name": "Cuketa",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "baklazan",
+    "name": "Baklažán",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "redkovka",
+    "name": "Reďkovka",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "cervena_repa",
+    "name": "Červená repa",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "kapusta_biela",
+    "name": "Kapusta biela",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "kapusta_cervena",
+    "name": "Kapusta červená",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "ruzickovy_kel",
+    "name": "Ružičkový kel",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "zeler_bulvovy",
+    "name": "Zeler buľvový",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "petrzlen_koren",
+    "name": "Petržlen koreň",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "hrasok_cerstvy",
+    "name": "Hrášok čerstvý",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "kukurica_cerstva",
+    "name": "Kukurica čerstvá",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "sampinony_cerstve",
+    "name": "Šampiňóny čerstvé",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "zemiaky",
+    "name": "Zemiaky",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "spajza"
+  },
+  {
+    "id": "bataty",
+    "name": "Bataty",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "spajza"
+  },
+  {
+    "id": "cibula",
+    "name": "Cibuľa",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "spajza"
+  },
+  {
+    "id": "cesnak",
+    "name": "Cesnak",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "spajza"
+  },
+  {
+    "id": "tekvica",
+    "name": "Tekvica",
+    "category": "Zelenina",
+    "tracking": "cerstvost",
+    "storage": "spajza"
+  },
+  {
+    "id": "mlieko_cerstve_chladene",
+    "name": "Mlieko čerstvé chladené",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "mlieko_bezlaktozove_chladene",
+    "name": "Mlieko bezlaktózové chladené",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "jogurt_biely",
+    "name": "Jogurt biely",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "jogurt_ochuteny",
+    "name": "Jogurt ochutený",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "grecky_jogurt",
+    "name": "Grécky jogurt",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "kefir",
+    "name": "Kefír",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "acidofilne_mlieko",
+    "name": "Acidofilné mlieko",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "smotana_na_varenie",
+    "name": "Smotana na varenie",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "smotana_na_slahanie",
+    "name": "Smotana na šľahanie",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "kysla_smotana",
+    "name": "Kyslá smotana",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "tvaroh",
+    "name": "Tvaroh",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "cottage_cheese",
+    "name": "Cottage cheese",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "tvrdy_syr",
+    "name": "Tvrdý syr",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "syr_platkovy",
+    "name": "Syr plátkový",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "mozzarella",
+    "name": "Mozzarella",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "bryndza",
+    "name": "Bryndza",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "plesnovy_syr",
+    "name": "Plesňový syr",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "mlieko_trvanlive_uht",
+    "name": "Mlieko trvanlivé UHT",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum_a_otvorenie",
+    "storage": "podla_obalu"
+  },
+  {
+    "id": "maslo",
+    "name": "Maslo",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "vajcia",
+    "name": "Vajcia",
+    "category": "Mliečne výrobky a vajcia",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "kuracie_maso_cerstve",
+    "name": "Kuracie mäso čerstvé",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "morcacie_maso_cerstve",
+    "name": "Morčacie mäso čerstvé",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "bravcove_maso_cerstve",
+    "name": "Bravčové mäso čerstvé",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "hovadzie_maso_cerstve",
+    "name": "Hovädzie mäso čerstvé",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "mlete_maso_cerstve",
+    "name": "Mleté mäso čerstvé",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "ryba_cerstva",
+    "name": "Ryba čerstvá",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "losos_cerstvy",
+    "name": "Losos čerstvý",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "tuniak_cerstvy",
+    "name": "Tuniak čerstvý",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "sunka_balena",
+    "name": "Šunka balená",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "salama_balena",
+    "name": "Saláma balená",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "klobasa_balena",
+    "name": "Klobása balená",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "slanina_balena",
+    "name": "Slanina balená",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "parky_balene",
+    "name": "Párky balené",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "losos_udeny",
+    "name": "Losos údený",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum_a_otvorenie",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "rybie_filety_mrazene",
+    "name": "Rybie filety mrazené",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "krevety_mrazene",
+    "name": "Krevety mrazené",
+    "category": "Mäso, ryby a údeniny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "chlieb_cerstvy",
+    "name": "Chlieb čerstvý",
+    "category": "Pečivo",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "rozok",
+    "name": "Rožok",
+    "category": "Pečivo",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "zemla",
+    "name": "Žemľa",
+    "category": "Pečivo",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "bageta",
+    "name": "Bageta",
+    "category": "Pečivo",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "croissant",
+    "name": "Croissant",
+    "category": "Pečivo",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "muffin",
+    "name": "Muffin",
+    "category": "Pečivo",
+    "tracking": "cerstvost",
+    "storage": "izbova_teplota"
+  },
+  {
+    "id": "toastovy_chlieb_baleny",
+    "name": "Toastový chlieb balený",
+    "category": "Pečivo",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "tortilla_balena",
+    "name": "Tortilla balená",
+    "category": "Pečivo",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "pita_balena",
+    "name": "Pita balená",
+    "category": "Pečivo",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "knackebrot",
+    "name": "Knäckebrot",
+    "category": "Pečivo",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "struhanka",
+    "name": "Strúhanka",
+    "category": "Pečivo",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "kolac_baleny",
+    "name": "Koláč balený",
+    "category": "Pečivo",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "ryza",
+    "name": "Ryža",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "ryza_basmati",
+    "name": "Ryža basmati",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "cestoviny",
+    "name": "Cestoviny",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "bulgur",
+    "name": "Bulgur",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "kuskus",
+    "name": "Kuskus",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "pohanka",
+    "name": "Pohánka",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "quinoa",
+    "name": "Quinoa",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "ovsene_vlocky",
+    "name": "Ovsené vločky",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "muka_hladka",
+    "name": "Múka hladká",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "muka_polohruba",
+    "name": "Múka polohrubá",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "cukor_krystalovy",
+    "name": "Cukor kryštálový",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "cukor_praskovy",
+    "name": "Cukor práškový",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "sol",
+    "name": "Soľ",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "sosovica_sucha",
+    "name": "Šošovica suchá",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "fazula_sucha",
+    "name": "Fazuľa suchá",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "cicer_suchy",
+    "name": "Cícer suchý",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "detska_krupica",
+    "name": "Detská krupica",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "kukuricne_lupienky",
+    "name": "Kukuričné lupienky",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "musli",
+    "name": "Müsli",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "orechy_zmes",
+    "name": "Orechy zmes",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "mandle",
+    "name": "Mandle",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "vlasske_orechy",
+    "name": "Vlašské orechy",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "slnecnicove_semienka",
+    "name": "Slnečnicové semienka",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "tekvicove_semienka",
+    "name": "Tekvicové semienka",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "kakao",
+    "name": "Kakao",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "kava",
+    "name": "Káva",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "caj",
+    "name": "Čaj",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "cierne_korenie",
+    "name": "Čierne korenie",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "paprika_mleta",
+    "name": "Paprika mletá",
+    "category": "Suché potraviny",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "tuniak_v_konzerve",
+    "name": "Tuniak v konzerve",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "kukurica_konzervovana",
+    "name": "Kukurica konzervovaná",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "fazula_konzervovana",
+    "name": "Fazuľa konzervovaná",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "cicer_konzervovany",
+    "name": "Cícer konzervovaný",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "paradajky_lupane_konzervovane",
+    "name": "Paradajky lúpané konzervované",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "paradajkovy_pretlak",
+    "name": "Paradajkový pretlak",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "hrasok_konzervovany",
+    "name": "Hrášok konzervovaný",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "ananas_konzervovany",
+    "name": "Ananás konzervovaný",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "sardinky_konzervovane",
+    "name": "Sardinky konzervované",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "pasteta",
+    "name": "Paštéta",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "olivy",
+    "name": "Olivy",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "dzem",
+    "name": "Džem",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "arasidove_maslo",
+    "name": "Arašidové maslo",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "kecup",
+    "name": "Kečup",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "horcica",
+    "name": "Horčica",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "majoneza",
+    "name": "Majonéza",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "tatarska_omacka",
+    "name": "Tatárska omáčka",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "pesto",
+    "name": "Pesto",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "sojova_omacka",
+    "name": "Sójová omáčka",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "dresing",
+    "name": "Dresing",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "uhorky_sterilizovane",
+    "name": "Uhorky sterilizované",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "med",
+    "name": "Med",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "ocot",
+    "name": "Ocot",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "slnecnicovy_olej",
+    "name": "Slnečnicový olej",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "olivovy_olej",
+    "name": "Olivový olej",
+    "category": "Konzervy a omáčky",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "zelenina_mrazena",
+    "name": "Zelenina mrazená",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "hrasok_mrazeny",
+    "name": "Hrášok mrazený",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "spenat_mrazeny",
+    "name": "Špenát mrazený",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "ovocie_mrazene",
+    "name": "Ovocie mrazené",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "pizza_mrazena",
+    "name": "Pizza mrazená",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "hranolky_mrazene",
+    "name": "Hranolky mrazené",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "rybie_prsty_mrazene",
+    "name": "Rybie prsty mrazené",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "zmrzlina",
+    "name": "Zmrzlina",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "kuracie_maso_mrazene",
+    "name": "Kuracie mäso mrazené",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "pecivo_mrazene",
+    "name": "Pečivo mrazené",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "knedle_mrazene",
+    "name": "Knedle mrazené",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "lesne_plody_mrazene",
+    "name": "Lesné plody mrazené",
+    "category": "Mrazené potraviny",
+    "tracking": "datum",
+    "storage": "mraznicka"
+  },
+  {
+    "id": "mineralna_voda",
+    "name": "Minerálna voda",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "voda_balena",
+    "name": "Voda balená",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "dzus",
+    "name": "Džús",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "ovocny_nektar",
+    "name": "Ovocný nektár",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "ladovy_caj",
+    "name": "Ľadový čaj",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "kolovy_napoj",
+    "name": "Kolový nápoj",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "energeticky_napoj",
+    "name": "Energetický nápoj",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "sirup",
+    "name": "Sirup",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "spajza"
+  },
+  {
+    "id": "ovseny_napoj",
+    "name": "Ovsený nápoj",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "podla_obalu"
+  },
+  {
+    "id": "mandlovy_napoj",
+    "name": "Mandľový nápoj",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "podla_obalu"
+  },
+  {
+    "id": "kokosovy_napoj",
+    "name": "Kokosový nápoj",
+    "category": "Nápoje",
+    "tracking": "datum_a_otvorenie",
+    "storage": "podla_obalu"
+  },
+  {
+    "id": "cokolada_mliecna",
+    "name": "Čokoláda mliečna",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "cokolada_horka",
+    "name": "Čokoláda horká",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "susienky",
+    "name": "Sušienky",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "chipsy",
+    "name": "Chipsy",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "krekry",
+    "name": "Krekry",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "susene_ovocie",
+    "name": "Sušené ovocie",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "susene_huby",
+    "name": "Sušené huby",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "zele_cukriky",
+    "name": "Želé cukríky",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "proteinova_tycinka",
+    "name": "Proteínová tyčinka",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "prasok_do_peciva",
+    "name": "Prášok do pečiva",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "vanilkovy_cukor",
+    "name": "Vanilkový cukor",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "drozdie_susene",
+    "name": "Droždie sušené",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "piskoty",
+    "name": "Piškóty",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "puding_v_prasku",
+    "name": "Puding v prášku",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "kokos_struhany",
+    "name": "Kokos strúhaný",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "mak_mlety",
+    "name": "Mak mletý",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "spajza"
+  },
+  {
+    "id": "drozdie_cerstve",
+    "name": "Droždie čerstvé",
+    "category": "Sladkosti a pečenie",
+    "tracking": "datum",
+    "storage": "chladnicka"
+  },
+  {
+    "id": "toaletny_papier",
+    "name": "Toaletný papier",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "kuchynske_utierky",
+    "name": "Kuchynské utierky",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "papierove_vreckovky",
+    "name": "Papierové vreckovky",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "praci_gel",
+    "name": "Prací gél",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "praci_prasok",
+    "name": "Prací prášok",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "avivaz",
+    "name": "Aviváž",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "cistiaci_prostriedok",
+    "name": "Čistiaci prostriedok",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "tablety_do_umyvacky",
+    "name": "Tablety do umývačky",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "saponat_na_riad",
+    "name": "Saponát na riad",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "sampon",
+    "name": "Šampón",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "sprchovy_gel",
+    "name": "Sprchový gél",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "zubna_pasta",
+    "name": "Zubná pasta",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "mydlo",
+    "name": "Mydlo",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "hubky_na_riad",
+    "name": "Hubky na riad",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "vrecia_na_odpad",
+    "name": "Vrecia na odpad",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "alobal",
+    "name": "Alobal",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "papier_na_pecenie",
+    "name": "Papier na pečenie",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  },
+  {
+    "id": "baterie",
+    "name": "Batérie",
+    "category": "Domácnosť a drogéria",
+    "tracking": "bez_expiracie",
+    "storage": "skrina"
+  }
+]
