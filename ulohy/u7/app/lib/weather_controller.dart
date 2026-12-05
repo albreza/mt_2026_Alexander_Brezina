@@ -2,12 +2,57 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'models/city.dart';
 import 'models/weather.dart';
+import 'models/settings.dart';
+import 'services/settings_store.dart';
 import 'repositories/city_repository.dart';
 import 'services/weather_api.dart';
 
 /// Spoločný zdroj stavu obrazoviek. Repozitár a API dostáva cez konštruktor, aby sa dali pri testovaní nahradiť.
 class WeatherController extends ChangeNotifier {
-  WeatherController({required this.repository, required this.api});
+  WeatherController({required this.repository, required this.api,
+    required this.settingsStore, required this.settings});
+  final SettingsStore settingsStore;
+  Settings settings;
+  Timer? _timer;
+  DateTime? _nextRefresh;
+  // Vypočíta zostávajúci čas do ďalšej automatickej obnovy.
+  int get secondsLeft {
+    final next = _nextRefresh;
+    if (next == null) return 0;
+    final ms = next.difference(DateTime.now()).inMilliseconds;
+    return ms <= 0 ? 0 : (ms / 1000).ceil();
+  }
+
+  // Zruší starý časovač a spustí nový podľa nastavení. Každú sekundu aktualizuje odpočet.
+  void _schedule() {
+    _timer?.cancel();
+    _timer = null;
+    _nextRefresh = null;
+    if (_disposed || settings.refreshEvery == 0) return;
+    _nextRefresh = DateTime.now().add(Duration(seconds: settings.refreshEvery));
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (secondsLeft == 0 && !editing && !refreshing) {
+        unawaited(refresh());
+      } else {
+        _notify();
+      }
+    });
+  }
+
+  // Najskôr uloží nastavenia do úložiska, potom aktualizuje stav a časovač.
+  Future<bool> updateSettings(Settings value) async {
+    try {
+      await settingsStore.save(value);
+      settings = value;
+      if (!refreshing) _schedule();
+      _notify();
+      return true;
+    } catch (_) {
+      storageError = 'Nastavenia sa nepodarilo uložiť.';
+      _notify();
+      return false;
+    }
+  }
   // Závislosti dátovej a servisnej vrstvy; controller koordinuje ich používanie.
   final CityRepository repository;
   final WeatherApi api;
@@ -52,12 +97,15 @@ class WeatherController extends ChangeNotifier {
   // Aktualizuje zoznam miest a na konci obnoví stav načítavania aj pri chybe.
   Future<void> _performRefresh() async {
     refreshing = true;
+    _timer?.cancel();
+    _nextRefresh = null;
     storageError = null;
     _notify();
     try {
       await Future.wait(cities.toList().map(_refreshCity));
     } finally {
       refreshing = false;
+      _schedule();
       _notify();
     }
   }
@@ -151,6 +199,7 @@ class WeatherController extends ChangeNotifier {
   // Uvoľní používané zdroje a zabráni ďalšiemu oznamovaniu zmien po zániku controllera.
   void dispose() {
     _disposed = true;
+    _timer?.cancel();
     api.close();
     super.dispose();
   }

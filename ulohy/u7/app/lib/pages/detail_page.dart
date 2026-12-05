@@ -17,7 +17,7 @@ class DetailPage extends StatelessWidget {
       final data = controller.weather[city.id];
       final w = data?.weather;
       final error = controller.errors[city.id];
-      const f = false;
+      final f = controller.settings.fahrenheit;
       return Scaffold(appBar: AppBar(title: Text(city.name), actions: [
         IconButton(tooltip: 'Obnoviť', onPressed: controller.refreshing ? null : controller.refresh, icon: const Icon(Icons.refresh)),
       ]), body: SafeArea(child: RefreshIndicator(onRefresh: controller.refresh,

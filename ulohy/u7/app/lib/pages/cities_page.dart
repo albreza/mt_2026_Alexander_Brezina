@@ -4,6 +4,8 @@ import '../weather_controller.dart';
 import '../widgets/weather_tile.dart';
 import 'detail_page.dart';
 import 'search_page.dart';
+import 'settings_page.dart';
+import '../models/settings.dart';
 
 // Prezentačná vrstva: hlavná obrazovka s mestami. Logiku ukladania a obnovy deleguje na controller.
 class CitiesPage extends StatelessWidget {
@@ -21,6 +23,12 @@ class CitiesPage extends StatelessWidget {
     }
   }
 
+  // Otvorí nastavenia; ak používateľ potvrdí zmeny, controller ich uloží.
+  Future<void> _settings(BuildContext context) async {
+    final value = await Navigator.push<Settings>(context, MaterialPageRoute(builder: (_) => SettingsPage(initial: controller.settings)));
+    if (value != null && context.mounted) await controller.updateSettings(value);
+  }
+
   @override
   // ListenableBuilder reaguje na notifyListeners() a zobrazí aktuálny stav bez ručného setState.
   Widget build(BuildContext context) => ListenableBuilder(listenable: controller,
@@ -28,6 +36,7 @@ class CitiesPage extends StatelessWidget {
       final c = controller;
       return Scaffold(appBar: AppBar(title: const Text('Počasie'), actions: [
         IconButton(tooltip: 'Obnoviť', onPressed: c.refreshing || c.initializing ? null : c.refresh, icon: const Icon(Icons.refresh)),
+        IconButton(tooltip: 'Nastavenia', onPressed: () => _settings(context), icon: const Icon(Icons.settings_outlined)),
         IconButton(tooltip: 'Vyhľadať mesto', onPressed: c.editing || c.initializing ? null : () => _search(context), icon: const Icon(Icons.search)),
       ]), floatingActionButton: FloatingActionButton.extended(onPressed: c.editing || c.initializing ? null : () => _search(context),
         icon: const Icon(Icons.add_location_alt_outlined), label: const Text('Pridať mesto')),
@@ -37,6 +46,9 @@ class CitiesPage extends StatelessWidget {
             Text(c.startupError!), TextButton(onPressed: c.start, child: const Text('Skúsiť znova')),
           ])) : Column(children: [
             if (c.refreshing) const LinearProgressIndicator(),
+            if (!c.refreshing && c.settings.refreshEvery > 0) Padding(
+              padding: const EdgeInsets.all(8), child: Text('Ďalšia obnova o ${c.secondsLeft} s', style: Theme.of(context).textTheme.bodySmall)),
+            if (c.settings.refreshEvery == 0) const Padding(padding: EdgeInsets.all(8), child: Text('Automatická obnova vypnutá', style: TextStyle(fontSize: 12))),
             if (c.offline) _Notice(text: 'Niektoré údaje sa nepodarilo obnoviť.', onRetry: c.refreshing ? null : c.refresh),
             if (c.storageError != null) _Notice(text: c.storageError!),
             // Potiahnutie nadol vyvolá obnovu. ReorderableListView umožňuje meniť poradie položiek.
@@ -67,7 +79,7 @@ class CitiesPage extends StatelessWidget {
                       decoration: BoxDecoration(color: Theme.of(context).colorScheme.errorContainer, borderRadius: BorderRadius.circular(12)),
                       child: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.onErrorContainer)),
                     child: WeatherTile(city: city, data: c.weather[city.id], error: c.errors[city.id],
-                      index: i, editing: c.editing,
+                      index: i, editing: c.editing, fahrenheit: c.settings.fahrenheit,
                       onDelete: () => c.remove(city),
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => DetailPage(city: city, controller: c)))),
                   );
