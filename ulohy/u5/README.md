@@ -1,13 +1,13 @@
 # U5 – Interaktívna obrazovka
 
 Oživte obrazovku z úlohy U4 (rovnaká skupina). Layout už máte – teraz pridajte **stav**:
-ťuknutia, vstupy a navigáciu na ďalšiu obrazovku.
+ťuknutia, vstupy a navigáciu na ďalšiu obrazovku. Pozri tiež slajdy cvičenia 6.
 
 - vychádzajte zo svojho riešenia U4 (ak nie je hotové, dokončite najprv layout),
 - môžete použiť **AI nástroje** – odovzdajte aj **históriu promptov**,
 - odovzdanie cez **tento priečinok** vo vašom repozitári.
 
-## Požiadavky (obe skupiny)
+## Požiadavky (všetky skupiny)
 
 - **lokálny stav** – aspoň jeden widget, ktorý si stav spravuje sám (napr. srdiečko, rozbalenie),
 - **zdvihnutý stav** – spoločný stav u rodiča, dáta dole cez konštruktor, zmeny hore cez callback
@@ -54,6 +54,24 @@ Dáta môžu zostať priamo v kóde. Stav sa po reštarte aplikácie nemusí uch
    - *Add to cart* je zakázané, kým nie je vybraná veľkosť; vráti zvolené množstvo,
    - na kategórii sa počet v košíku zvýši a zobrazí sa `SnackBar` *Added 2 × Road Glide*.
 6. **NavigationBar** – prepínanie záložiek (iné záložky môžu byť len text s názvom).
+
+## Skupina 3 – Detail podujatia (externé štúdium, termín 18. 12. 2026)
+
+1. **Obľúbené** – srdiečko v hlavičke prepína `favorite_border` ↔ `favorite`.
+2. **Termín** – pod čipmi výber jedného z dátumov *Fri 13 Feb*, *Sat 14 Feb*, *Sun 15 Feb*;
+   čip s dátumom v hlavičke ukazuje vybraný deň.
+3. **Pripomienky** – zvonček pri vystúpení v *Program* sa zapína a vypína; počet zapnutých
+   pripomienok je v názve záložky, napr. *Program (2)*.
+4. **Lístky** – pri každom type v *Info* počet `−  0  +` (spolu najviac 6 lístkov). Spodná lišta
+   ukazuje *3 tickets · 117 €* namiesto *from 25 €*; *Buy tickets* je zakázané, kým nie je
+   vybraný ani jeden lístok.
+5. **Buy tickets** → nová obrazovka **Checkout**:
+   - dostane termín a vybrané lístky a zobrazí ich so sumou,
+   - meno a e-mail (polia s controllerom) a súhlas s podmienkami,
+   - *Pay 117 €* je zakázané, kým nie je vyplnené meno, e-mail a súhlas; vráti číslo objednávky
+     (napr. *JN-1042*),
+   - na detaile sa zobrazí `SnackBar` *Order JN-1042 confirmed* a počty lístkov sa vynulujú,
+   - šípka späť bez zaplatenia nemení nič.
 
 ## Odovzdanie
 
