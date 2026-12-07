@@ -1,0 +1,39 @@
+Poznámka: nástroj dostal aj readme.md zo sekcie projekt toto bol úplne 1. prompt 
+
+
+Dátum: 4.12.
+Nástroj: ChatGPT6
+Prompt: Chcem vytvoriť aplikáciu vo Flutteri pre zamestnancov potravín na správu zásob, kontrolu expirácie a pracovných úloh. Navrhni mi vhodnú architektúru, štruktúru projektu a potrebné obrazovky
+
+Dátum: 5.12.
+Nástroj: ChatGPT6
+Prompt: Vytvor základné obrazovky aplikácie pomocou Material Design 3. Chcem výber predajne, hlavný prehľad a spodnú navigáciu medzi zásobami, úlohami, plánmi predajne a tímom etc etc
+
+Dátum: 5.12.
+Nástroj: ChatGPT6
+Prompt: Vytvor ukážkové dáta pre aspon dve predajne, ich produkty, zamestnancov, pracovné úlohy a sekcie Zatiaľ tam nechcem pripájať databázu, údaje stačí ukladať do pamäte aplikácie for now
+
+Dátum: 5.12.
+Nástroj: ChatGPT6
+Prompt: Sprav evidenciu skladu s možnosťou vyhľadávania, pridávania a úpravy produktov, pridaj kontrolu dátumov spotreby a farebné zvýraznenie produktov, ktoré sa blížia k expiration
+
+Dátum: 5.12.
+Nástroj: ChatGPT6
+Prompt: Pridaj správu pracovných úloh, zamestnancov a jednoduché zobrazenie pôdorysu predajne. Rozlíš možnosti vedúceho a bežného zamestnanca. Zatiaľ stačí prepínač medzi rolami bez prihlasovania
+
+Dátum: 5.12.
+Nástroj: ChatGPT6
+Prompt: daj JSON katalóg bežných potravín, Pri každom produkte uveď názov, identifikátor, kategóriu, spôsob skladovania a typ sledovania trvanlivosti/čerstvosti atd
+
+Dátum: 5.12.
+Nástroj: ChatGPT6
+Prompt: Navrhni, ako by som mohol do aplikácie neskôr integrovať Firebase, prihlasovanie používateľov, skenovanie čiarových kódov, OCR dátumov spotreby a notifikácie. Zatiaľ tieto funkcie neimplementuj!!!! (keď tak aj ďalšie mobilné funkcie)
+
+Dátum: 6.12.
+Nástroj: ChatGPT6
+Prompt: Pomôž mi s formulaciou opisu projektu. Zahrň hlavné funkcionality, architektúru, využitie mobilných technológií + aktualy stav
+
+Dátum: 6.12.
+Nástroj: ChatGPT6
+Prompt: jj aj to treba
+
