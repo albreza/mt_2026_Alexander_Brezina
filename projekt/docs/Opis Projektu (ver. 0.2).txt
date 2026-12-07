@@ -1,0 +1,101 @@
+OPIS PROJEKTU (ver. 0.2)
+
+Projekt sa musel zmeniť na komplexnejšiu verziu - aplikácia pre zamestnancov: správa potravín/zásob v obchode.
+Dôvod zmeny: Originálny návrh projektu by bol menej komplexný ako posledná úloha, ktorú sme vypracovávali.
+
+Názov: FullShelves  
+Platforma: Android  
+Technológia: Flutter (Dart)  
+Plánovaný backend: Firebase (zatiaľ asi najvhodnejší kandidát)
+
+OPIS PROJEKTU
+
+Cieľom projektu je vytvoriť mobilnú aplikáciu pre zamestnancov a vedúcich potravinových predajní, ktorá zjednoduší evidenciu skladových zásob, kontrolu dátumov spotreby, organizáciu pracovných úloh a orientáciu v predajni.
+
+Aplikácia má pomáhať zamestnancom pri každodennej práci, zlepšiť prehľad o dostupnom tovare, zjednodušiť kontrolu kvality potravín a obmedziť plytvanie potravinami.
+
+Riešenie je navrhnuté tak, aby podporovalo viacero predajní, pričom každá predajňa bude mať vlastných zamestnancov, skladové zásoby, pracovné úlohy a rozloženie jednotlivých sekcií.
+
+HLAVNÉ FUNKCIONALITY
+
+1. Správa predajní a zamestnancov
+
+Možnosť vytvárať a spravovať viacero predajní. Používatelia budú mať vlastné účty a pridelené roly (vedúci alebo zamestnanec). Vedúci bude môcť spravovať zamestnancov a ich oprávnenia v rámci predajne.
+
+2. Evidencia skladových zásob
+
+Pridávanie, úprava a evidencia produktov a skladových dávok. Každý záznam bude obsahovať informácie o produkte, množstve, dátume spotreby alebo minimálnej trvanlivosti a umiestnení v predajni.
+
+3. Sledovanie expirácie a kvality potravín
+
+Automatické vyhodnocovanie zostávajúcej trvanlivosti potravín a upozorňovanie na produkty, ktoré je potrebné skontrolovať alebo vyradiť.
+
+Pri ovocí a zelenine bude možné manuálne zaznamenávať ich stav a zrelosť. Zamestnanci budú môcť evidovať vykonané kontroly a zmeny stavu produktov.
+
+4. Správa pracovných úloh
+
+Vedúci predajne bude môcť vytvárať a prideľovať pracovné úlohy zamestnancom. Zamestnanci si budú môcť zobrazovať pridelené úlohy a označovať ich ako dokončené.
+
+5. Správa rozloženia predajne
+
+Každá predajňa bude môcť mať vlastné rozloženie sekcií a regálov. Vedúci bude môcť vytvárať a upravovať jednoduché 2D plány predajne. Jednotlivé sekcie bude možné prepojiť so skladovými zásobami a pracovnými úlohami.
+
+VYUŽITIE MOBILNÝCH TECHNOLÓGIÍ
+
+Aplikácia bude využívať funkcie mobilného zariadenia, predovšetkým fotoaparát a systémové notifikácie.
+
+Plánované mobilné funkcionality:
+
+- Skenovanie čiarových kódov produktov pomocou fotoaparátu.
+- OCR rozpoznávanie dátumov spotreby z obalov potravín.
+- Lokálne upozornenia na blížiacu sa expiráciu produktov.
+- Možnosť využívať offline podporu databázy Firestore pri dočasnej strate internetového pripojenia.
+
+ARCHITEKTÚRA PROJEKTU:
+
+Aplikácia bude vytvorená pomocou Flutteru a Dartu s používateľským rozhraním podľa Material Design 3.
+
+Architektúra bude rozdelená na tri hlavné vrstvy:
+
+1. Prezentačná vrstva
+
+Používateľské rozhranie, jednotlivé obrazovky, formuláre, navigácia a zobrazovanie údajov.
+
+2. Aplikačná vrstva
+
+Logika správy predajní, zamestnancov, skladových zásob, vyhodnocovanie expirácie, spracovanie pracovných úloh a kontrola používateľských oprávnení na úrovni rozhrania.
+
+3. Dátová vrstva
+
+Na správu používateľských účtov sa plánuje pravdepodobne Firebase Authentication.
+
+Na ukladanie a synchronizáciu údajov medzi zamestnancami sa bude používať pravdepodobne Cloud Firestore.
+
+Prístup k údajom jednotlivých predajní bude zabezpečený pravdepodobne pomocou Firestore Security Rules, ktoré budú kontrolovať používateľské oprávnenia aj na strane databázy.
+
+Katalóg základných produktov môže byť uložený lokálne vo formáte JSON.
+
+PREDPOKLADANÉ OBRAZOVKY:
+
+Aplikácia bude obsahovať tieto hlavné obrazovky:
+
+1. Prihlásenie a registrácia používateľa.
+2. Výber a správa predajní.
+3. Hlavný prehľad vybranej predajne.
+4. Zoznam skladových zásob.
+5. Pridanie a úprava skladovej dávky.
+6. Detail produktu a evidencia kontrol.
+7. Prehľad pracovných úloh.
+8. Pridanie a správa pracovnej úlohy.
+9. Zobrazenie a úprava rozloženia predajne.
+10. Správa zamestnancov a ich oprávnení.
+
+AKTUÁLNY STAV PROJEKTU:
+
+Momentálne je vytvorený základný prototyp aplikácie vo Flutteri, ktorý obsahuje používateľské rozhranie podľa Material Design 3, navigáciu medzi obrazovkami a ukážkové údaje.
+
+V prototype je možné prechádzať medzi predajňami, skladovými zásobami, pracovnými úlohami a plánmi predajní. Niektoré základné operácie fungujú zatiaľ iba nad údajmi uloženými v pamäti aplikácie.
+
+V ďalšej fáze sa plánuje integrácia pravdepodobne Firebase Authentication a Cloud Firestore, implementácia synchronizácie údajov medzi používateľmi, dokončenie mobilných funkcionalít a testovanie aplikácie.
+
+Presný rozsah niektorých pokročilejších funkcií sa môže upraviť podľa priebehu implementácie a časových možností.
