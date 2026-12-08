@@ -13,3 +13,4 @@ formu riešenia volíte sami. Súbory `README.md` nevytvárajte ani nemeňte.
 | [U5](u5/) | Interaktívna obrazovka |
 | [U6](u6/) | Dáta zo servera |
 | [U7](u7/) | Počasie s pamäťou |
+| [U8](u8/) | Počasie podľa polohy |
