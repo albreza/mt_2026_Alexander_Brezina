@@ -27,6 +27,16 @@ Na cvičení uvidíte obrázky obrazovky mobilnej aplikácie (celá obrazovka a 
 - ďalej: `CustomScrollView`, `PageView`, vodorovný `ListView`, `SliverGrid`,
   `Stack` + `Positioned`, `Badge`, `NavigationBar`
 
+## Skupina 3 – Detail podujatia (externé štúdium)
+
+Názvy widgetov tentoraz nedostanete – rozložte obrazovku sami a opíšte, čo vidíte:
+
+- hlavička s plagátom sa pri scrolle **zbalí** do lišty s názvom, lišta zostane hore,
+- čipy s údajmi sa **zalamujú** do riadkov,
+- účinkujúci sa dajú posúvať **do strany**,
+- záložky **Program / Info / Venue** zostanú **pripnuté** pod lištou, každá záložka má vlastný obsah,
+- lišta s cenou a tlačidlom je **stále dole**.
+
 ## Texty z obrazoviek
 
 Aby ste ich nemuseli opisovať z obrázkov – texty a dáta môžete skopírovať.
@@ -81,6 +91,33 @@ Aby ste ich nemuseli opisovať z obrázkov – texty a dáta môžete skopírova
     - Forest Path – 89.00 € – ~~129.00 €~~ – -31 %
     - City Jogger – 59.90 € – ~~89.90 €~~ – -33 %
 - **Spodná navigácia:** Home, Categories (vybraná), Cart (odznak *2*), Profile
+
+### Skupina 3 – Detail podujatia
+
+- **Názov:** Jazz Night – vpravo ikony zdieľania a srdiečka
+- **Plagát:** farebná plocha s ikonou noty
+- **Čipy:** Sat 14 Feb · 20:00 (ikona kalendára), Old Market Hall, Bratislava (ikona miesta),
+  from 25 € (ikona cenovky)
+- **Line-up** (meno – nástroj, v krúžku iniciály):
+  Lucia Hrubá – vocals, Martin Novák – saxophone, Peter Kováč – piano,
+  Eva Bieliková – double bass, Tomáš Rybár – drums, Jana Malá – trumpet
+- **Záložky:** Program, Info, Venue
+- **Program** (čas – vystúpenie – miesto, vpravo ikona zvončeka):
+  - 19:00 – Doors open – Foyer
+  - 20:00 – Lucia Hrubá Trio – Main stage
+  - 21:00 – Break – Bar
+  - 21:20 – Martin Novák Quartet – Main stage
+  - 22:30 – Late night jam session – Club stage
+  - 23:30 – End
+- **Info:**
+  - text: *An evening of modern jazz in the restored Old Market Hall. Two bands, a late night jam
+    session and a bar open all night. Bring your friends and enjoy the best of the Slovak jazz scene.*
+  - **Tickets** (názov – popis – cena): Standing – Standing area in front of the stage – 25 €,
+    Seated – Numbered seat on the balcony – 39 €, VIP – Front table, welcome drink, meet the band – 69 €
+  - **Good to know:** Age 15+, No flash photography, Wheelchair accessible
+- **Venue:** mapa (plocha s ikonou), Old Market Hall – Námestie SNP 25, Bratislava,
+  Tram 4, 9 – stop Námestie SNP, Parking garage 200 m, Entrance from the square, doors open at 19:00
+- **Spodná lišta:** from 25 € / per ticket, tlačidlo Buy tickets
 
 ## Odovzdanie
 
