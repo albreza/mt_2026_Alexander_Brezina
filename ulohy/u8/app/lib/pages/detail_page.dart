@@ -5,6 +5,7 @@ import '../weather_controller.dart';
 import 'history_page.dart';
 import '../services/weather_share_service.dart';
 import '../widgets/share_weather_sheet.dart';
+import '../widgets/wind_compass_card.dart';
 
 // Prezentačná vrstva: detail aktuálneho počasia a predpovedí pre vybrané mesto.
 class DetailPage extends StatelessWidget {
@@ -60,6 +61,7 @@ class DetailPage extends StatelessWidget {
             const SizedBox(height: 16),
             Row(children: [Expanded(child: _MetricCard(Icons.air, 'Vietor', metric(w.wind, 'km/h'))),
               Expanded(child: _MetricCard(Icons.water_drop_outlined, 'Vlhkosť', metric(w.humidity, '%')))]),
+            WindCompassCard(windDirection: w.windDirection, windSpeed: w.wind),
             if (w.daily.isNotEmpty) Row(children: [
               Expanded(child: _MetricCard(Icons.wb_twilight, 'Východ slnka', apiClock(w.daily.first.sunrise))),
               Expanded(child: _MetricCard(Icons.nights_stay_outlined, 'Západ slnka', apiClock(w.daily.first.sunset)))]),

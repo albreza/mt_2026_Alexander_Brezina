@@ -21,12 +21,15 @@ class DayWeather {
 class WeatherData {
   WeatherData._({required this.raw, required this.time, required this.temperature,
     required this.feelsLike, required this.humidity, required this.wind,
+    required this.windDirection,
     required this.code, required this.isDay, required this.hourly,
     required this.daily, required this.timezone});
   final Map<String, dynamic> raw;
   final String time, timezone;
   final double temperature;
   final double? feelsLike, wind;
+  // Smer, odkiaľ vietor fúka (stupne od geografického severu). Staršia cache ho nemusí obsahovať.
+  final double? windDirection;
   final int? humidity, code;
   final bool isDay;
   final List<HourWeather> hourly;
@@ -76,6 +79,7 @@ class WeatherData {
     return WeatherData._(raw: json, time: time, temperature: temperature,
       feelsLike: _double(current['apparent_temperature']),
       humidity: _int(current['relative_humidity_2m']), wind: _double(current['wind_speed_10m']),
+      windDirection: _double(current['wind_direction_10m']),
       code: _int(current['weather_code']), isDay: current['is_day'] != 0,
       hourly: List.unmodifiable(hourly), daily: List.unmodifiable(daily),
       timezone: json['timezone'] as String? ?? '');
