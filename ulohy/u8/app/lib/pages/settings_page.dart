@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+import '../models/settings.dart';
+
+// Obrazovka nastavení. Pracuje s lokálnou kópiou, aby zrušenie nezmenilo pôvodné hodnoty.
+class SettingsPage extends StatefulWidget {
+  const SettingsPage({super.key, required this.initial});
+  final Settings initial;
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  late Settings _value;
+  @override
+  // Pracovnú kópiu inicializujeme z aktuálnych nastavení.
+  void initState() { super.initState(); _value = widget.initial; }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('Nastavenia')),
+    body: SafeArea(child: ListView(padding: const EdgeInsets.all(16), children: [
+      Text('JEDNOTKY A VZHĽAD', style: Theme.of(context).textTheme.labelLarge),
+      const SizedBox(height: 8),
+      Card(child: Column(children: [
+        SwitchListTile(secondary: const Icon(Icons.thermostat), title: const Text('Fahrenheit (°F)'),
+          subtitle: Text(_value.fahrenheit ? 'Zobrazujem °F' : 'Zobrazujem °C'),
+          value: _value.fahrenheit, onChanged: (v) => setState(() => _value = _value.copyWith(fahrenheit: v))),
+        const Divider(height: 1),
+        SwitchListTile(secondary: const Icon(Icons.dark_mode_outlined), title: const Text('Tmavý režim'),
+          value: _value.dark, onChanged: (v) => setState(() => _value = _value.copyWith(dark: v))),
+      ])),
+      const SizedBox(height: 24),
+      Text('AKTUALIZÁCIA', style: Theme.of(context).textTheme.labelLarge),
+      const SizedBox(height: 8),
+      Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Automatická obnova', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8), const Text('Interval sa používa počas behu aplikácie.'),
+        const SizedBox(height: 12), Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final interval in Settings.intervals) ChoiceChip(
+            label: Text(switch (interval) {0 => 'Vypnutá', 30 => '30 s', 60 => '1 min', _ => '5 min'}),
+            selected: _value.refreshEvery == interval,
+            onSelected: (_) => setState(() => _value = _value.copyWith(refreshEvery: interval))),
+        ]),
+      ]))),
+      const SizedBox(height: 24),
+      // Potvrdenie vráti upravené nastavenia hlavnej obrazovke; samotný zápis vykoná controller.
+      FilledButton.icon(onPressed: () => Navigator.pop(context, _value), icon: const Icon(Icons.save_outlined), label: const Text('Uložiť nastavenia')),
+      const SizedBox(height: 8),
+      OutlinedButton(onPressed: () => Navigator.pop(context), child: const Text('Zrušiť')),
+    ])));
+}
