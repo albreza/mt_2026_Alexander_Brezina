@@ -10,7 +10,8 @@ class SettingsStore {
     return Settings(fahrenheit: await _prefs.getBool('fahrenheit') ?? false,
       refreshEvery: Settings.intervals.contains(interval) ? interval : 60,
       dark: await _prefs.getBool('dark_mode') ?? false,
-      alerts: await _prefs.getBool('weather_alerts') ?? false);
+      alerts: await _prefs.getBool('weather_alerts') ?? false,
+      shakeRefresh: await _prefs.getBool('shake_refresh') ?? false);
   }
   // Asynchrónne uloží jednotky, interval obnovy a tmavý režim pod samostatné kľúče.
   Future<void> save(Settings value) async {
@@ -18,6 +19,7 @@ class SettingsStore {
     await _prefs.setInt('refresh_every', value.refreshEvery);
     await _prefs.setBool('dark_mode', value.dark);
     await _prefs.setBool('weather_alerts', value.alerts);
+    await _prefs.setBool('shake_refresh', value.shakeRefresh);
   }
 
   // Uloženie dňa, aby sa upozornenie neopakovalo pri každej obnove ani po reštarte.

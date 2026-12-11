@@ -65,6 +65,16 @@ class _SettingsPageState extends State<SettingsPage> {
         onChanged: _askingPermission ? null : _toggleAlerts,
       )),
       const SizedBox(height: 24),
+      Text('POHYB ZARIADENIA', style: Theme.of(context).textTheme.labelLarge),
+      const SizedBox(height: 8),
+      Card(child: SwitchListTile(
+        secondary: const Icon(Icons.vibration),
+        title: const Text('Obnovenie zatrasením'),
+        subtitle: const Text('Na hlavnej obrazovke zatras zariadením.'),
+        value: _value.shakeRefresh,
+        onChanged: (v) => setState(() => _value = _value.copyWith(shakeRefresh: v)),
+      )),
+      const SizedBox(height: 24),
       Text('AKTUALIZÁCIA', style: Theme.of(context).textTheme.labelLarge),
       const SizedBox(height: 8),
       Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

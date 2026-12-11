@@ -12,6 +12,7 @@ import 'services/location_service.dart';
 import 'services/notification_service.dart';
 import 'services/alert_service.dart';
 import 'weather_controller.dart';
+import 'widgets/shake_refresh_scope.dart';
 
 // Kontrola, či zariadenie hlási aspoň jeden typ sieťového pripojenia.
 bool _hasConnection(List<ConnectivityResult> results) =>
@@ -98,6 +99,7 @@ class _WeatherAppState extends State<WeatherApp> with WidgetsBindingObserver {
     theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF087F8C))),
     darkTheme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF087F8C), brightness: Brightness.dark)),
     themeMode: widget.controller.settings.dark ? ThemeMode.dark : ThemeMode.light,
-    home: CitiesPage(controller: widget.controller, location: _location),
+    home: ShakeRefreshScope(controller: widget.controller,
+      child: CitiesPage(controller: widget.controller, location: _location)),
   ));
 }
