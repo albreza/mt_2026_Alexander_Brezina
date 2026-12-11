@@ -30,7 +30,8 @@ class CitiesPage extends StatelessWidget {
 
   // Otvorí nastavenia; ak používateľ potvrdí zmeny, controller ich uloží.
   Future<void> _settings(BuildContext context) async {
-    final value = await Navigator.push<Settings>(context, MaterialPageRoute(builder: (_) => SettingsPage(initial: controller.settings)));
+    final value = await Navigator.push<Settings>(context, MaterialPageRoute(builder: (_) => SettingsPage(initial: controller.settings,
+      requestAlertPermission: controller.requestAlertPermission)));
     if (value != null && context.mounted) await controller.updateSettings(value);
   }
 

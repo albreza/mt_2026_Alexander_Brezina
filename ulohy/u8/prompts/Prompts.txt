@@ -1,3 +1,5 @@
 1. Pokračujeme! Zanechaj Slovenské komentáre na obhajobu kódu a kľudne aj pomáhaj s promptami na pokračovanie. Časti jednoznačne vysvetľuj, pracujeme stále v etapách.
 2. Nie.
 3. Ako tam dekódujem súradnice na lokáciu? Vysvetli mi to prosím.
+4. Ideme ďalej! Rozšír appku o flutter local notifs. Používateľa upozorni, ak bude zajtra v niektorom z miesto čo má uložené teplota pod 0 °C alebo pravdepodobnosť zrážok aspoň 70 %. Pridaj prepínač upozornení do nastavení a jeho hodnotu ukladaj rovnako tak aby prežili reštart. 
+5.Áno

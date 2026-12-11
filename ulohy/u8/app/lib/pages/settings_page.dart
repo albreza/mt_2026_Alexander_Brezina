@@ -3,17 +3,43 @@ import '../models/settings.dart';
 
 // Obrazovka nastavení. Pracuje s lokálnou kópiou, aby zrušenie nezmenilo pôvodné hodnoty.
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key, required this.initial});
+  const SettingsPage({super.key, required this.initial, required this.requestAlertPermission});
   final Settings initial;
+  final Future<bool> Function() requestAlertPermission;
   @override
   State<SettingsPage> createState() => _SettingsPageState();
 }
 
 class _SettingsPageState extends State<SettingsPage> {
   late Settings _value;
+  bool _askingPermission = false;
   @override
   // Pracovnú kópiu inicializujeme z aktuálnych nastavení.
   void initState() { super.initState(); _value = widget.initial; }
+
+  // Oprávnenie žiadame výhradne pri zapínaní výstrah. Zamietnutie ponechá prepínač vypnutý.
+  Future<void> _toggleAlerts(bool enabled) async {
+    if (!enabled) {
+      setState(() => _value = _value.copyWith(alerts: false));
+      return;
+    }
+    setState(() => _askingPermission = true);
+    var allowed = false;
+    try {
+      allowed = await widget.requestAlertPermission();
+    } catch (_) {
+      // Chyba natívneho dialógu sa správa rovnako ako zamietnutie.
+    }
+    if (!mounted) return;
+    setState(() {
+      _askingPermission = false;
+      _value = _value.copyWith(alerts: allowed);
+    });
+    if (!allowed) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Notifikácie nie sú povolené. Skontroluj nastavenia aplikácie v systéme.')));
+    }
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('Nastavenia')),
@@ -29,6 +55,16 @@ class _SettingsPageState extends State<SettingsPage> {
           value: _value.dark, onChanged: (v) => setState(() => _value = _value.copyWith(dark: v))),
       ])),
       const SizedBox(height: 24),
+      Text('UPOZORNENIA', style: Theme.of(context).textTheme.labelLarge),
+      const SizedBox(height: 8),
+      Card(child: SwitchListTile(
+        secondary: const Icon(Icons.notifications_outlined),
+        title: const Text('Upozornenia na počasie'),
+        subtitle: const Text('Mráz alebo dážď zajtra v mojich mestách, najviac raz za deň.'),
+        value: _value.alerts,
+        onChanged: _askingPermission ? null : _toggleAlerts,
+      )),
+      const SizedBox(height: 24),
       Text('AKTUALIZÁCIA', style: Theme.of(context).textTheme.labelLarge),
       const SizedBox(height: 8),
       Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -43,7 +79,7 @@ class _SettingsPageState extends State<SettingsPage> {
       ]))),
       const SizedBox(height: 24),
       // Potvrdenie vráti upravené nastavenia hlavnej obrazovke; samotný zápis vykoná controller.
-      FilledButton.icon(onPressed: () => Navigator.pop(context, _value), icon: const Icon(Icons.save_outlined), label: const Text('Uložiť nastavenia')),
+      FilledButton.icon(onPressed: _askingPermission ? null : () => Navigator.pop(context, _value), icon: const Icon(Icons.save_outlined), label: const Text('Uložiť nastavenia')),
       const SizedBox(height: 8),
       OutlinedButton(onPressed: () => Navigator.pop(context), child: const Text('Zrušiť')),
     ])));

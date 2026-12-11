@@ -9,6 +9,8 @@ import 'repositories/sqlite_city_repository.dart';
 import 'services/weather_api.dart';
 import 'services/settings_store.dart';
 import 'services/location_service.dart';
+import 'services/notification_service.dart';
+import 'services/alert_service.dart';
 import 'weather_controller.dart';
 
 // Kontrola, či zariadenie hlási aspoň jeden typ sieťového pripojenia.
@@ -33,9 +35,19 @@ Future<void> main() async {
     // Databázu otvoríme raz a jej inštanciu odovzdáme repozitárom.
     final db = await openAppDatabase();
     final connectivity = Connectivity();
+    final notifier = NotificationService();
+    // Chyba inicializácie notifikácií nesmie znefunkčniť pôvodné počasie.
+    try {
+      await notifier.init();
+    } catch (e) {
+      debugPrint('Inicializácia upozornení zlyhala: $e');
+    }
+    final alerts = AlertService(notifier: notifier,
+      readLastDay: store.lastAlertDay, writeLastDay: store.saveAlertDay);
     // Závislosti vytvárame na jednom mieste a odovzdávame cez konštruktor.
     runApp(WeatherApp(controller: WeatherController(repository: SqliteCityRepository(db), api: WeatherApi(),
       settingsStore: store, settings: settings, cache: SqliteWeatherCache(db), history: SqliteTemperatureHistory(db),
+      alerts: alerts,
       onlineChanges: _connectionChanges(connectivity),
       checkOnline: () async => _hasConnection(await connectivity.checkConnectivity()))));
   } catch (e) {

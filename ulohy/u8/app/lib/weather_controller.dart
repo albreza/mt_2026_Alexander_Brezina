@@ -9,12 +9,14 @@ import 'repositories/weather_cache.dart';
 import 'repositories/temperature_history.dart';
 import 'models/temperature_sample.dart';
 import 'services/weather_api.dart';
+import 'services/alert_service.dart';
 
 /// Spoločný zdroj stavu obrazoviek. Repozitár a API dostáva cez konštruktor, aby sa dali pri testovaní nahradiť.
 class WeatherController extends ChangeNotifier {
   WeatherController({required this.repository, required this.api,
     required this.settingsStore, required this.settings, required this.cache,
-    required this.onlineChanges, required this.history, this.checkOnline});
+    required this.onlineChanges, required this.history, this.checkOnline, this.alerts});
+  final AlertService? alerts;
   final Future<bool> Function()? checkOnline;
   final TemperatureHistory history;
   final WeatherCache cache;
@@ -103,12 +105,22 @@ class WeatherController extends ChangeNotifier {
   }
 
   // Najskôr uloží nastavenia do úložiska, potom aktualizuje stav a časovač.
+  Future<bool> requestAlertPermission() async {
+    try {
+      return await alerts?.notifier.requestPermission() ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<bool> updateSettings(Settings value) async {
     try {
       await settingsStore.save(value);
+      final enabledNow = !settings.alerts && value.alerts;
       settings = value;
       if (!refreshing) _schedule();
       _notify();
+      if (enabledNow) unawaited(refresh());
       return true;
     } catch (_) {
       storageError = 'Nastavenia sa nepodarilo uložiť.';
@@ -186,10 +198,29 @@ class WeatherController extends ChangeNotifier {
       for (var start = 0; start < snapshot.length && !_disposed; start += 6) {
         await Future.wait(snapshot.skip(start).take(6).map(_refreshCity));
       }
+      // Výstrahy sa kontrolujú iba z čerstvých úspešných odpovedí, nie zo starej cache.
+      if (!_disposed && settings.alerts) {
+        final fresh = <City, WeatherData>{
+          for (final city in snapshot)
+            if (contains(city.id!) && !errors.containsKey(city.id) && weather[city.id] != null)
+              city: weather[city.id]!.weather,
+        };
+        unawaited(_checkAlerts(fresh));
+      }
     } finally {
       refreshing = false;
       _schedule();
       _notify();
+    }
+  }
+
+  // Kontrola notifikácií beží nezávisle od obnovy zoznamu a jej chyba sa neprenesie do UI.
+  Future<void> _checkAlerts(Map<City, WeatherData> fresh) async {
+    try {
+      await alerts?.check(fresh, enabled: () => !_disposed && settings.alerts,
+        fahrenheit: settings.fahrenheit);
+    } catch (e) {
+      debugPrint('Kontrola upozornení zlyhala: $e');
     }
   }
 
