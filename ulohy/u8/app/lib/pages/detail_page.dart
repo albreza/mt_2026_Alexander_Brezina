@@ -3,6 +3,8 @@ import '../models/city.dart';
 import '../utils/weather_helpers.dart';
 import '../weather_controller.dart';
 import 'history_page.dart';
+import '../services/weather_share_service.dart';
+import '../widgets/share_weather_sheet.dart';
 
 // Prezentačná vrstva: detail aktuálneho počasia a predpovedí pre vybrané mesto.
 class DetailPage extends StatelessWidget {
@@ -20,6 +22,13 @@ class DetailPage extends StatelessWidget {
       final error = controller.errors[city.id] ?? (controller.noNetwork ? 'Offline – bez pripojenia' : null);
       final f = controller.settings.fahrenheit;
       return Scaffold(appBar: AppBar(title: Text(city.name), actions: [
+        // Zdieľať možno aj uloženú cache. Ak údaje chýbajú, tlačidlo je vypnuté.
+        IconButton(tooltip: 'Zdieľať počasie', icon: const Icon(Icons.share_outlined),
+          onPressed: data == null ? null : () {
+            final text = weatherShareText(city, data, fahrenheit: f, offline: error != null);
+            showModalBottomSheet<void>(context: context, isScrollControlled: true,
+              showDragHandle: true, builder: (_) => ShareWeatherSheet(text: text, cityName: city.name));
+          }),
         IconButton(tooltip: 'Obnoviť', onPressed: controller.refreshing ? null : controller.refresh, icon: const Icon(Icons.refresh)),
       ]), body: SafeArea(child: RefreshIndicator(onRefresh: controller.refresh,
         child: ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.all(16), children: [
